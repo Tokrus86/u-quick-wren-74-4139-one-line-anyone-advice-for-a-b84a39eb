@@ -13,6 +13,11 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const line =
   'Leave one drawer unpacked on purpose — a fresh start needs somewhere the old life can still find you.';
 
+// Gate: the entry must be one line, 1-120 UTF-8 characters, not only whitespace.
+if (line.length < 1 || line.length > 120 || line.trim().length === 0) {
+  throw new Error(`entry line must be 1-120 characters, got ${line.length}`);
+}
+
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), line, 'utf8');
 console.log(`entry.txt written (${line.length} characters) to ${out}`);
